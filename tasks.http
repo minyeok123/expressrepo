@@ -1,1 +1,29 @@
-GET http://localhost:3000/tasks?sort=oldest&count=2
+GET http://localhost:3000/tasks?sort=oldest
+
+###
+
+POST http://localhost:3000/tasks
+Content-Type:application/json
+
+{
+  "title":"Express 서버 구축하기",
+  "description":"Express를 활용하여 서버를 띄웁니다."
+}
+
+###
+
+GET http://localhost:3000/tasks/2
+
+###
+
+PATCH http://localhost:3000/tasks/2
+Content-Type:application/json
+
+{
+  "title":"수정 데이터1"
+}
+
+###
+
+DELETE http://localhost:3000/tasks/2
+Content-Type: application/json

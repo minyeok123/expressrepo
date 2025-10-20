@@ -1,10 +1,27 @@
 import express from 'express';
 import tasks from './mock.js';
+
 const PORT = 3000;
 const app = express();
+app.use(express.json());
 
 app.get('/', (req, res) => {
   res.send('hello world');
+});
+app.post('/tasks', (req, res) => {
+  const data = req.body;
+  const ids = tasks.map((task) => task.id); //[1,2,3,4,5]
+  const nextid = Math.max(...ids) + 1;
+  const now = new Date();
+  const newTask = {
+    ...data,
+    id: nextid,
+    createdAt: now,
+    updateAt: now,
+    isComplete: false,
+  };
+  tasks.push(newTask);
+  res.status(201).send(newTask);
 });
 
 app.get('/tasks', (req, res) => {
@@ -22,6 +39,41 @@ app.get('/tasks', (req, res) => {
     newTasks = newTasks.slice(0, count);
   }
   res.send(newTasks);
+});
+
+app.get('/tasks/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const task = tasks.find((task) => task.id === id);
+  if (task) {
+    res.send(task);
+  } else {
+    res.status(404).send({ Message: 'cannot find given id' });
+  }
+});
+
+app.patch('/tasks/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const task = tasks.find((task) => task.id === id);
+  if (task) {
+    Object.keys(req.body).forEach((key) => {
+      task[key] = req.body[key];
+    });
+    task.updatedAt = new Date();
+    res.send(task);
+  } else {
+    res.status(404).send({ message: '해당 id를 찾을 수 없습니다.' });
+  }
+});
+
+app.delete('/tasks/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const taskIdx = tasks.findIndex((task) => task.id === id);
+  if (taskIdx !== -1) {
+    const deletedTask = tasks.splice(taskIdx, 1);
+    res.send(deletedTask);
+  } else {
+    res.status(404).send({ message: 'Cannot find given id.' });
+  }
 });
 
 app.listen(PORT, (err) => {
