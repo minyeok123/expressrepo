@@ -1,4 +1,4 @@
-GET http://localhost:3000/tasks?sort=oldest
+GET http://localhost:3000/tasks?sort=oldest&count=10
 
 ###
 
@@ -12,11 +12,11 @@ Content-Type:application/json
 
 ###
 
-GET http://localhost:3000/tasks/2
+GET http://localhost:3000/tasks/68f6e4abf1fbd1b3390aa719
 
 ###
 
-PATCH http://localhost:3000/tasks/2
+PATCH http://localhost:3000/tasks/68f6e4abf1fbd1b3390aa719
 Content-Type:application/json
 
 {
@@ -25,5 +25,5 @@ Content-Type:application/json
 
 ###
 
-DELETE http://localhost:3000/tasks/2
+DELETE http://localhost:3000/tasks/68f6e4abf1fbd1b3390aa719
 Content-Type: application/json
